@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio | Muhammad Aziz Maulaana</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts untuk efek Pixel -->
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+    <style>
+        /* Konfigurasi Font */
+        body {
+            font-family: 'VT323', monospace;
+            font-size: 1.25rem;
+            cursor: crosshair; 
+        }
+        h1, h2, h3, h4, .font-pixel {
+            font-family: 'Press Start 2P', cursive;
+            line-height: 1.5;
+        }
+        
+        /* Pola Background Grid Modern (Pengganti Gradasi) */
+        .bg-pixel-grid {
+            background-color: #f8fafc;
+            background-image: 
+                linear-gradient(to right, #cbd5e1 1px, transparent 1px),
+                linear-gradient(to bottom, #cbd5e1 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        /* -------------------------------------------
+           ANIMASI SCROLL (REVEAL) 
+           ------------------------------------------- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(60px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .delay-100 { transition-delay: 100ms; }
+        .delay-200 { transition-delay: 200ms; }
+        .delay-300 { transition-delay: 300ms; }
+        .delay-400 { transition-delay: 400ms; }
+
+        /* Custom Pixel Border dan Shadow (Gaya Neo-Brutalism) */
+        .pixel-border {
+            border: 4px solid #0f172a;
+            box-shadow: 8px 8px 0px 0px #0f172a;
+            transition: all 0.2s ease-in-out;
+            background-color: #ffffff;
+            position: relative;
+        }
+        .pixel-border:hover {
+            transform: translate(-4px, -4px);
+            box-shadow: 12px 12px 0px 0px #0f172a;
+        }
+        
+        /* Pixel Button */
+        .pixel-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #3b82f6;
+            color: #ffffff;
+            border: 4px solid #0f172a;
+            box-shadow: 6px 6px 0px 0px #0f172a;
+            transition: all 0.15s ease-out;
+            text-transform: uppercase;
+        }
+        .pixel-btn:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 8px 8px 0px 0px #0f172a;
+            background-color: #2563eb;
+        }
+        .pixel-btn:active {
+            transform: translate(4px, 4px);
+            box-shadow: 0px 0px 0px 0px #0f172a;
+        }
+
+        /* Tombol Sekunder */
+        .pixel-btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #f1f5f9;
+            color: #0f172a;
+            border: 4px solid #0f172a;
+            box-shadow: 6px 6px 0px 0px #0f172a;
+            transition: all 0.15s ease-out;
+        }
+        .pixel-btn-secondary:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 8px 8px 0px 0px #0f172a;
+            background-color: #fbbf24;
+        }
+        .pixel-btn-secondary:active {
+            transform: translate(4px, 4px);
+            box-shadow: 0px 0px 0px 0px #0f172a;
+        }
+
+        /* Foto Frame */
+        .pixel-frame {
+            border: 6px solid #0f172a;
+            box-shadow: 16px 16px 0px 0px #3b82f6;
+            image-rendering: pixelated;
+        }
+
+        /* Badge Tools */
+        .pixel-badge {
+            border: 3px solid #0f172a;
+            box-shadow: 4px 4px 0px 0px #0f172a;
+            background-color: #ffffff;
+            color: #0f172a;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.2s;
+        }
+        .pixel-badge:hover {
+            background-color: #fef08a;
+            transform: translateY(-4px);
+            box-shadow: 4px 8px 0px 0px #0f172a;
+        }
+        
+        .badge-icon {
+            width: 24px;
+            height: 24px;
+            object-fit: contain;
+        }
+
+        /* Canvas interaktif */
+        #pixel-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        .animate-float {
+            animation: float 4s ease-in-out infinite;
+        }
+
+        /* -------------------------------------------
+           KARAKTER PIXEL ART 
+           ------------------------------------------- */
+        .pixel-heart {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            background: 
+                linear-gradient(#ef4444, #ef4444) 4px 0/4px 4px no-repeat,
+                linear-gradient(#ef4444, #ef4444) 12px 0/4px 4px no-repeat,
+                linear-gradient(#ef4444, #ef4444) 0 4px/20px 4px no-repeat,
+                linear-gradient(#ef4444, #ef4444) 0 8px/20px 4px no-repeat,
+                linear-gradient(#ef4444, #ef4444) 4px 12px/12px 4px no-repeat,
+                linear-gradient(#ef4444, #ef4444) 8px 16px/4px 4px no-repeat;
+            animation: heartbeat 1.5s infinite;
+        }
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+
+        .pixel-sword {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            background: 
+                linear-gradient(#0f172a, #0f172a) 16px 0/4px 4px no-repeat,
+                linear-gradient(#94a3b8, #94a3b8) 12px 4px/4px 4px no-repeat,
+                linear-gradient(#94a3b8, #94a3b8) 8px 8px/4px 4px no-repeat,
+                linear-gradient(#0f172a, #0f172a) 4px 12px/4px 4px no-repeat,
+                linear-gradient(#cbd5e1, #cbd5e1) 12px 8px/4px 4px no-repeat,
+                linear-gradient(#cbd5e1, #cbd5e1) 8px 12px/4px 4px no-repeat,
+                linear-gradient(#f59e0b, #f59e0b) 4px 16px/4px 4px no-repeat,
+                linear-gradient(#f59e0b, #f59e0b) 0 12px/4px 4px no-repeat,
+                linear-gradient(#0f172a, #0f172a) 0 20px/4px 4px no-repeat;
+            animation: float 3s infinite;
+        }
+
+        .pixel-coin {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            background: 
+                linear-gradient(#f59e0b, #f59e0b) 4px 0/8px 4px no-repeat,
+                linear-gradient(#f59e0b, #f59e0b) 0 4px/16px 8px no-repeat,
+                linear-gradient(#f59e0b, #f59e0b) 4px 12px/8px 4px no-repeat,
+                linear-gradient(#fbbf24, #fbbf24) 6px 4px/4px 8px no-repeat;
+            animation: spin 1.5s infinite steps(4);
+        }
+        @keyframes spin {
+            0% { transform: scaleX(1); }
+            50% { transform: scaleX(0.2); }
+            100% { transform: scaleX(1); }
+        }
+
+        .pixel-star {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            background: 
+                linear-gradient(#fde047, #fde047) 8px 0/4px 4px no-repeat,
+                linear-gradient(#fde047, #fde047) 8px 4px/4px 4px no-repeat,
+                linear-gradient(#fde047, #fde047) 0 8px/20px 4px no-repeat,
+                linear-gradient(#fde047, #fde047) 4px 12px/12px 4px no-repeat,
+                linear-gradient(#fde047, #fde047) 4px 16px/4px 4px no-repeat,
+                linear-gradient(#fde047, #fde047) 12px 16px/4px 4px no-repeat;
+            animation: twinkle 2s infinite;
+        }
+        @keyframes twinkle {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+
+        .pixel-invader {
+            display: inline-block;
+            width: 24px;
+            height: 16px;
+            background: 
+                linear-gradient(#3b82f6, #3b82f6) 4px 0/4px 4px no-repeat,
+                linear-gradient(#3b82f6, #3b82f6) 16px 0/4px 4px no-repeat,
+                linear-gradient(#3b82f6, #3b82f6) 8px 4px/8px 4px no-repeat,
+                linear-gradient(#3b82f6, #3b82f6) 0 8px/24px 4px no-repeat,
+                linear-gradient(#ffffff, #ffffff) 4px 8px/4px 4px no-repeat,
+                linear-gradient(#ffffff, #ffffff) 16px 8px/4px 4px no-repeat,
+                linear-gradient(#3b82f6, #3b82f6) 0 12px/8px 4px no-repeat,
+                linear-gradient(#3b82f6, #3b82f6) 16px 12px/8px 4px no-repeat;
+            animation: bounce 1s infinite alternate steps(2);
+        }
+        @keyframes bounce {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(6px); }
+        }
+
+        .pixel-ghost {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            background: 
+                linear-gradient(#f8fafc, #f8fafc) 4px 0/12px 4px no-repeat,
+                linear-gradient(#f8fafc, #f8fafc) 0 4px/20px 12px no-repeat,
+                linear-gradient(#0f172a, #0f172a) 4px 6px/4px 4px no-repeat,
+                linear-gradient(#0f172a, #0f172a) 12px 6px/4px 4px no-repeat,
+                linear-gradient(#f8fafc, #f8fafc) 0 16px/4px 4px no-repeat,
+                linear-gradient(#f8fafc, #f8fafc) 8px 16px/4px 4px no-repeat,
+                linear-gradient(#f8fafc, #f8fafc) 16px 16px/4px 4px no-repeat;
+            filter: drop-shadow(2px 2px 0px #0f172a);
+            animation: float 2.5s infinite ease-in-out;
+        }
+
+        .pixel-potion {
+            display: inline-block;
+            width: 16px;
+            height: 20px;
+            background: 
+                linear-gradient(#94a3b8, #94a3b8) 4px 0/8px 4px no-repeat,
+                linear-gradient(#94a3b8, #94a3b8) 6px 4px/4px 4px no-repeat,
+                linear-gradient(#10b981, #10b981) 2px 8px/12px 4px no-repeat,
+                linear-gradient(#10b981, #10b981) 0 12px/16px 8px no-repeat;
+            filter: drop-shadow(2px 2px 0px #0f172a);
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); filter: drop-shadow(4px 4px 0px #10b981); }
+        }
+    </style>
+</head>
+<body class="bg-pixel-grid min-h-screen text-slate-900 relative overflow-x-hidden">
+    
+    <!-- Efek Partikel Pixel Interaktif -->
+    <canvas id="pixel-canvas"></canvas>
+
+    <!-- Navbar Solid Putih -->
+    <nav class="sticky top-0 z-40 bg-white border-b-4 border-slate-900 shadow-[0_4px_0_0_#0f172a] py-4">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <a href="#" class="font-pixel text-sm md:text-base font-bold text-blue-600 flex items-center gap-3 hover:text-blue-700 transition">
+                <span class="pixel-coin"></span> Aziz.Portfolio
+            </a>
+            <div class="space-x-6 hidden md:flex font-bold text-xl items-center">
+                <a href="#hero" class="hover:bg-blue-100 px-3 py-1 border-2 border-transparent hover:border-slate-900 transition-colors">Hero</a>
+                <a href="#about" class="hover:bg-yellow-100 px-3 py-1 border-2 border-transparent hover:border-slate-900 transition-colors">Tentang</a>
+                <a href="#education" class="hover:bg-green-100 px-3 py-1 border-2 border-transparent hover:border-slate-900 transition-colors">Pendidikan</a>
+                <a href="#projects" class="hover:bg-pink-100 px-3 py-1 border-2 border-transparent hover:border-slate-900 transition-colors">Proyek</a>
+                <a href="#contact" class="flex items-center gap-2 bg-slate-900 text-white px-4 py-1 border-2 border-slate-900 hover:bg-slate-700 transition-colors">Kontak <span class="pixel-heart scale-75"></span></a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="container mx-auto px-6 py-24 min-h-[85vh] flex flex-col md:flex-row items-center justify-center gap-16 relative z-10">
+        <div class="flex-1 text-center md:text-left space-y-8 relative reveal">
+            <div class="absolute -top-12 left-0 hidden md:block">
+                <div class="pixel-star"></div>
+            </div>
+            
+            <p class="text-2xl md:text-3xl font-bold text-blue-600 flex items-center justify-center md:justify-start gap-4">
+                Halo, saya <span class="pixel-sword transform rotate-45"></span>
+            </p>
+            <h1 class="font-pixel text-3xl md:text-5xl lg:text-6xl leading-tight text-slate-900">
+                Muhammad Aziz<br>Maulaana
+            </h1>
+            
+            <div class="relative inline-block mt-4">
+                <h2 class="text-2xl md:text-3xl text-slate-900 font-bold bg-yellow-300 inline-block px-4 py-2 border-4 border-slate-900 shadow-[6px_6px_0px_0px_#0f172a]">
+                    Digital Marketing Enthusiast
+                </h2>
+                <div class="absolute -right-6 -top-8">
+                    <div class="pixel-invader"></div>
+                </div>
+            </div>
+
+            <p class="text-xl md:text-2xl font-bold italic text-slate-600 border-l-8 border-blue-500 pl-6 py-2 bg-white/80 max-w-lg mx-auto md:mx-0">
+                "Setiap langkah dimulai dari sebuah kesempatan"
+            </p>
+            
+            <div class="pt-6 flex flex-wrap items-center justify-center md:justify-start gap-6">
+                <a href="#projects" class="pixel-btn font-pixel text-xs md:text-sm px-8 py-4">Lihat Proyek</a>
+                <a href="#contact" class="pixel-btn-secondary font-pixel text-xs md:text-sm px-8 py-4">Hubungi Saya</a>
+            </div>
+        </div>
+        
+        <div class="flex-1 flex justify-center mt-12 md:mt-0 reveal delay-200">
+            <div class="w-72 h-72 md:w-96 md:h-96 relative animate-float">
+                <img src="foto saya.jpeg" alt="Foto Muhammad Aziz Maulaana" class="w-full h-full object-cover pixel-frame z-10 relative bg-white">
+                <div class="absolute -top-6 -right-6 w-16 h-16 bg-yellow-400 border-4 border-slate-900 z-0 shadow-[6px_6px_0px_0px_#0f172a] flex items-center justify-center">
+                    <div class="pixel-star"></div>
+                </div>
+                <div class="absolute -bottom-8 -left-8 w-20 h-20 bg-blue-400 border-4 border-slate-900 z-0 shadow-[6px_6px_0px_0px_#0f172a] flex items-center justify-center">
+                    <div class="pixel-coin scale-125"></div>
+                </div>
+                <div class="absolute top-1/2 -left-12 z-20">
+                    <div class="pixel-ghost scale-150"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tentang Saya & Alat -->
+    <section id="about" class="bg-blue-50 border-y-4 border-slate-900 relative z-10">
+        <div class="container mx-auto px-6 py-24">
+            <div class="flex flex-col lg:flex-row gap-12">
+                <div class="pixel-border p-10 lg:w-2/3 bg-white reveal">
+                    <div class="absolute -top-6 -left-6 bg-pink-400 border-4 border-slate-900 p-3 shadow-[4px_4px_0px_0px_#0f172a] z-20">
+                        <div class="pixel-heart"></div>
+                    </div>
+                    <h2 class="font-pixel text-xl md:text-2xl mb-8 flex items-center gap-4 text-blue-700">
+                        <span class="w-5 h-5 bg-yellow-400 inline-block border-4 border-slate-900"></span>
+                        TENTANG DIRI SAYA
+                    </h2>
+                    <p class="text-2xl leading-relaxed text-slate-700">
+                        Mahasiswa Sistem Informasi di Universitas Alma Ata yang memiliki minat mendalam di bidang <span class="font-bold text-blue-600 bg-blue-100 px-2">Digital Marketing</span>. Memiliki beberapa pengalaman yang diperoleh melalui magang, project akademik, dan organisasi.
+                    </p>
+                    <p class="text-2xl leading-relaxed text-slate-700 mt-6">
+                        Saya terus mengembangkan kemampuan dalam menyusun konten, melakukan riset, serta mengoptimalkan performa konten digital. Mari bertumbuh dan berkarya bersama!
+                    </p>
+                </div>
+                
+                <div class="pixel-border p-10 lg:w-1/3 bg-white relative reveal delay-200">
+                    <div class="absolute -right-5 -bottom-5 bg-white border-4 border-slate-900 p-2 shadow-[4px_4px_0px_0px_#0f172a] z-20">
+                        <div class="pixel-sword transform -rotate-45"></div>
+                    </div>
+                    <div class="absolute -left-6 -top-6 bg-green-200 border-4 border-slate-900 p-3 shadow-[4px_4px_0px_0px_#0f172a] z-20">
+                        <div class="pixel-potion scale-125"></div>
+                    </div>
+                    <h2 class="font-pixel text-xl mb-8 text-center text-blue-700">ALAT / TOOLS</h2>
+                    <div class="flex flex-wrap justify-center gap-4">
+                        <span class="pixel-badge px-4 py-3 text-xl font-bold cursor-pointer">
+                            <img src="google trends.png" alt="Google Trends" class="badge-icon"> Google Trends
+                        </span>
+                        <span class="pixel-badge px-4 py-3 text-xl font-bold cursor-pointer">
+                            <img src="wordpress.png" alt="WordPress" class="badge-icon"> WordPress
+                        </span>
+                        <span class="pixel-badge px-4 py-3 text-xl font-bold cursor-pointer">
+                            <img src="canva.png" alt="Canva" class="badge-icon"> Canva
+                        </span>
+                        <span class="pixel-badge px-4 py-3 text-xl font-bold cursor-pointer">
+                            <img src="google_docss.png" alt="Google Docs" class="badge-icon"> Google Docs
+                        </span>
+                        <span class="pixel-badge px-4 py-3 text-xl font-bold cursor-pointer">
+                            <img src="shetss.png" alt="Google Sheets" class="badge-icon"> Google Sheets
+                        </span>
+                        <span class="pixel-badge px-4 py-3 text-xl font-bold cursor-pointer">
+                            <img src="semrush.png" alt="Semrush" class="badge-icon"> Semrush
+                        </span>
+                        <span class="pixel-badge px-4 py-3 text-xl font-bold cursor-pointer">
+                            <img src="gsc.png" alt="Google Search Console" class="badge-icon"> Search Console
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pendidikan -->
+    <section id="education" class="container mx-auto px-6 py-24 relative z-10">
+        <h2 class="font-pixel text-2xl md:text-3xl text-center mb-16 flex justify-center items-center gap-6 reveal">
+            <div class="pixel-star"></div>
+            <span class="bg-white text-slate-900 px-6 py-3 border-4 border-slate-900 shadow-[8px_8px_0px_0px_#0f172a]">PENDIDIKAN</span>
+            <div class="pixel-star"></div>
+        </h2>
+        
+        <div class="flex justify-center reveal delay-200">
+            <div class="pixel-border p-10 lg:p-12 w-full max-w-4xl bg-white flex flex-col items-center text-center relative group">
+                <div class="absolute top-6 left-6 transform group-hover:scale-125 transition">
+                    <div class="pixel-coin"></div>
+                </div>
+                <div class="mb-8 flex flex-col md:flex-row justify-between items-center w-full border-b-4 border-slate-900 pb-6 mt-6 md:mt-0 gap-4">
+                    <span class="bg-green-300 border-4 border-slate-900 px-6 py-2 text-sm md:text-base font-bold shadow-[4px_4px_0px_0px_#0f172a] uppercase tracking-wider">Pendidikan Tinggi</span>
+                    <span class="text-2xl font-bold text-slate-600 bg-slate-100 px-4 py-1 border-2 border-dashed border-slate-400">Sep 2023 - Skrg</span>
+                </div>
+                <h3 class="font-pixel text-xl md:text-2xl mb-4 text-blue-600">S1 Sistem Informasi</h3>
+                <h4 class="text-4xl md:text-5xl font-bold mb-8 text-slate-900">Universitas Alma Ata</h4>
+                <p class="text-2xl md:text-3xl text-slate-700 leading-relaxed max-w-2xl">
+                    Mempelajari dasar teknologi dan sistem informasi dengan penjurusan peminatan pada bidang <span class="bg-yellow-200 px-2">digital marketing</span>, SEO, dan content planning.
+                </p>
+                <div class="absolute -bottom-8 -right-8 opacity-50 group-hover:opacity-100 transition z-10">
+                    <div class="pixel-ghost scale-150"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pengalaman & Proyek (Latar Solid Abu Terang) -->
+    <section id="projects" class="bg-slate-100 border-y-4 border-slate-900 relative z-10">
+        <div class="container mx-auto px-6 py-24">
+            <h2 class="font-pixel text-2xl md:text-3xl text-center mb-16 relative inline-block left-1/2 -translate-x-1/2 reveal">
+                <span class="bg-blue-600 text-white px-6 py-3 border-4 border-slate-900 shadow-[8px_8px_0px_0px_#0f172a]">PENGALAMAN & PROYEK</span>
+                <div class="absolute -right-16 -top-4">
+                    <div class="pixel-invader scale-125"></div>
+                </div>
+            </h2>
+            
+            <!-- PROYEK UNGGULAN 1: STUDY KASUS NANEM BENIH -->
+            <div class="pixel-border p-6 md:p-10 bg-white mb-16 reveal relative">
+                <!-- Ornamen Badge Bintang -->
+                <div class="absolute -top-6 -left-6 bg-yellow-400 border-4 border-slate-900 p-3 shadow-[4px_4px_0px_0px_#0f172a] z-20">
+                    <div class="pixel-star"></div>
+                </div>
+                
+                <div class="mb-8 flex flex-col md:flex-row justify-between items-start md:items-center border-b-4 border-slate-900 pb-6 gap-4">
+                    <div>
+                        <span class="bg-yellow-300 border-4 border-slate-900 px-3 py-1 text-sm font-bold shadow-[4px_4px_0px_0px_#0f172a] uppercase tracking-wider">Proyek Unggulan / Magang</span>
+                        <h3 class="font-pixel text-2xl md:text-3xl mt-6 text-blue-700">Nanem Benih</h3>
+                        <h4 class="text-2xl font-bold mt-2 text-slate-800">Copy & Content Planner</h4>
+                    </div>
+                    <span class="text-xl font-bold text-slate-500 bg-slate-100 px-4 py-2 border-2 border-dashed border-slate-400">Jul - Sep 2025</span>
+                </div>
+
+                <p class="text-xl text-slate-700 mb-12 leading-relaxed">
+                    Di <strong>Nanem Benih</strong>, saya bertugas meracik konten edukasi seru seputar <em>urban farming</em>. Saya mengerjakan semuanya secara mandiri dari awal—mulai dari riset audiens, menyusun jadwal konten bulanan, menulis naskah yang <em>engaging</em>, sampai merancang arahan visual agar mudah dieksekusi oleh desainer.
+                </p>
+
+                <!-- Tahap 1: Perencanaan -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 mb-16 items-center reveal delay-100">
+                    <div class="order-2 lg:order-1 space-y-4">
+                        <span class="bg-blue-600 text-white font-pixel text-sm px-3 py-1 border-2 border-slate-900 inline-block mb-2">Nanem Benih</span>
+                        <h5 class="font-bold text-2xl text-slate-900 bg-blue-100 inline-block px-2">Perencanaan & Penjadwalan Konten</h5>
+                        <p class="text-lg text-slate-700 leading-relaxed mt-2">
+                            Semuanya berawal dari memahami siapa audiens <strong>@nanembenih</strong>. Dari situ, saya membuat <em>Content Planner</em> yang rapi. Dokumen ini jadi 'buku pintar' buat tim kreatif, isinya lengkap mulai dari pilar konten, penentuan gaya bahasa yang pas, sampai ide CTA dan <em>hashtag</em> yang relevan.
+                        </p>
+                    </div>
+                    <div class="order-1 lg:order-2 flex flex-col sm:flex-row gap-4 items-stretch w-full">
+                        <img src="ig_nanembenih.jpeg" alt="Instagram Nanem Benih" class="w-full sm:w-1/3 h-auto object-contain border-4 border-slate-900 shadow-[6px_6px_0px_0px_#0f172a] hover:-translate-y-2 transition transform bg-slate-100">
+                        <img src="content_planning.png" alt="Content Planner" class="w-full sm:w-2/3 h-auto object-contain border-4 border-slate-900 shadow-[6px_6px_0px_0px_#0f172a] hover:-translate-y-2 transition transform bg-slate-100">
+                    </div>
+                </div>
+
+                <!-- Tahap 2: Brief & Copywriting -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 mb-16 items-center bg-slate-50 p-6 md:p-8 border-4 border-slate-900 reveal delay-100">
+                    <div class="flex flex-col sm:flex-row gap-4 items-stretch w-full">
+                        <img src="Briefcarousel.png" alt="Brief Carousel" class="w-full sm:w-1/2 h-auto object-contain object-top border-4 border-slate-900 shadow-[6px_6px_0px_0px_#0f172a] hover:-translate-y-2 transition transform bg-white">
+                        <img src="Captionbrief.png" alt="Brief Caption" class="w-full sm:w-1/2 h-auto object-contain object-top border-4 border-slate-900 shadow-[6px_6px_0px_0px_#0f172a] hover:-translate-y-2 transition transform delay-100 bg-white">
+                    </div>
+                    <div class="space-y-4">
+                        <span class="bg-pink-500 text-white font-pixel text-sm px-3 py-1 border-2 border-slate-900 inline-block mb-2">Nanem Benih</span>
+                        <h5 class="font-bold text-2xl text-slate-900 bg-pink-100 inline-block px-2">Penyusunan Brief & Naskah</h5>
+                        <p class="text-lg text-slate-700 leading-relaxed mt-2">
+                            Ide bagus nggak akan jalan tanpa arahan yang jelas. Makanya, saya mengubah rencana kalender konten tadi menjadi <em>creative brief</em> untuk desainer. Di dalamnya sudah saya siapkan <em>headline</em> yang bikin penasaran, pembagian materi per <em>slide</em>, dan <em>caption</em> luwes lengkap dengan ajakan interaksi.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Tahap 3: Eksekusi Feeds -->
+                <div class="mb-16 reveal delay-100">
+                    <div class="mb-6">
+                        <span class="bg-green-500 text-white font-pixel text-sm px-3 py-1 border-2 border-slate-900 inline-block mb-2">Nanem Benih</span>
+                        <br>
+                        <h5 class="font-bold text-2xl text-slate-900 bg-green-100 inline-block px-2">Implementasi Visual: Instagram Feeds</h5>
+                        <p class="text-lg text-slate-700 mt-3 max-w-3xl">
+                            Hasil akhirnya? Konten <em>single feed</em> yang <em>to the point</em> dan enak dilihat. Format ini sangat cocok untuk membagikan info singkat, tips praktis, atau promo yang bertujuan langsung memancing interaksi *followers* di kolom komentar.
+                        </p>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                        <img src="Feeds1.jpeg" alt="Desain Feed 1" class="w-full aspect-[4/5] object-cover border-4 border-slate-900 shadow-[6px_6px_0px_0px_#0f172a] hover:-translate-y-2 transition transform cursor-crosshair">
+                        <img src="Feeds2.jpeg" alt="Desain Feed 2" class="w-full aspect-[4/5] object-cover border-4 border-slate-900 shadow-[6px_6px_0px_0px_#0f172a] hover:-translate-y-2 transition transform delay-100 cursor-crosshair">
+                        <img src="Feeds3.jpeg" alt="Desain Feed 3" class="w-full aspect-[4/5] object-cover border-4 border-slate-900 shadow-[6px_6px_0px_0px_#0f172a] hover:-translate-y-2 transition transform delay-200 cursor-crosshair">
+                    </div>
+                </div>
+
+                <!-- Tahap 4: Eksekusi Carousel -->
+                <div class="reveal delay-100">
+                    <div class="mb-6">
+                        <span class="bg-purple-500 text-white font-pixel text-sm px-3 py-1 border-2 border-slate-900 inline-block mb-2">Nanem Benih</span>
+                        <br>
+                        <h5 class="font-bold text-2xl text-slate-900 bg-purple-100 inline-block px-2">Implementasi Visual: Instagram Carousel</h5>
+                        <p class="text-lg text-slate-700 mt-3 max-w-3xl">
+                            Kalau materi edukasinya agak panjang, saya memilih format <em>Carousel</em>. Naskahnya dipecah sedemikian rupa menjadi sebuah cerita (<em>storytelling</em>) yang mengalir, bikin audiens betah menggeser <em>slide</em> sampai akhir untuk melihat penawaran produknya.
+                        </p>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                        <img src="carousel1.jpeg" alt="Desain Carousel 1" class="w-full aspect-[4/5] object-cover border-4 border-slate-900 shadow-[6px_6px_0px_0px_#0f172a] hover:-translate-y-2 transition transform cursor-crosshair">
+                        <img src="carousel2.jpeg" alt="Desain Carousel 2" class="w-full aspect-[4/5] object-cover border-4 border-slate-900 shadow-[6px_6px_0px_0px_#0f172a] hover:-translate-y-2 transition transform delay-100 cursor-crosshair">
+                        <img src="carousel3.jpeg" alt="Desain Carousel 3" class="w-full aspect-[4/5] object-cover border-4 border-slate-900 shadow-[6px_6px_0px_0px_#0f172a] hover:-translate-y-2 transition transform delay-200 cursor-crosshair">
+                    </div>
+                </div>
+
+                <!-- Tahap 5: Eksekusi Reels -->
+                <div class="mt-16 reveal delay-100">
+                    <div class="mb-6">
+                        <span class="bg-orange-500 text-white font-pixel text-sm px-3 py-1 border-2 border-slate-900 inline-block mb-2">Nanem Benih</span>
+                        <br>
+                        <h5 class="font-bold text-2xl text-slate-900 bg-orange-100 inline-block px-2">Implementasi Audio-Visual: Instagram Reels</h5>
+                        <p class="text-lg text-slate-700 mt-3 max-w-3xl">
+                            Nggak cuma bikin konten gambar statis, saya juga menulis <em>script</em> untuk video pendek (Reels). Pendekatannya dibuat lebih santai dan kekinian agar edukasi bertani di rumah bisa menjangkau audiens baru yang lebih luas.
+                        </p>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                        <img src="Reels1.jpeg" alt="Desain Reels 1" class="w-full aspect-[9/16] object-cover border-4 border-slate-900 shadow-[6px_6px_0px_0px_#0f172a] hover:-translate-y-2 transition transform cursor-crosshair bg-slate-100">
+                        <img src="Reels2.jpeg" alt="Desain Reels 2" class="w-full aspect-[9/16] object-cover border-4 border-slate-900 shadow-[6px_6px_0px_0px_#0f172a] hover:-translate-y-2 transition transform delay-100 cursor-crosshair bg-slate-100">
+                        <img src="Reels3.jpeg" alt="Desain Reels 3" class="w-full aspect-[9/16] object-cover border-4 border-slate-900 shadow-[6px_6px_0px_0px_#0f172a] hover:-translate-y-2 transition transform delay-200 cursor-crosshair bg-slate-100">
+                    </div>
+                </div>
+
+            </div> <!-- End of Featured Project 1 -->
+
+
+            <!-- PROYEK UNGGULAN 2: PAWARTANEWS -->
+            <div class="pixel-border p-6 md:p-10 bg-white mb-16 reveal relative">
+                <!-- Ornamen Badge -->
+                <div class="absolute -top-6 -right-6 bg-blue-400 border-4 border-slate-900 p-3 shadow-[4px_4px_0px_0px_#0f172a] z-20">
+                    <div class="pixel-sword"></div>
+                </div>
+                
+                <div class="mb-8 flex flex-col md:flex-row justify-between items-start md:items-center border-b-4 border-slate-900 pb-6 gap-4">
+                    <div>
+                        <span class="bg-blue-300 border-4 border-slate-900 px-3 py-1 text-sm font-bold shadow-[4px_4px_0px_0px_#0f172a] uppercase tracking-wider">Project Akademik / Media Mandiri</span>
+                        <h3 class="font-pixel text-2xl md:text-3xl mt-6 text-blue-700">PawartaNews</h3>
+                        <h4 class="text-2xl font-bold mt-2 text-slate-800">Content Writer & SEO Optimization</h4>
+                    </div>
+                    <span class="text-xl font-bold text-slate-500 bg-slate-100 px-4 py-2 border-2 border-dashed border-slate-400">Sep - Okt 2025</span>
+                </div>
+
+                <p class="text-xl text-slate-700 mb-12 leading-relaxed">
+                    Saya membangun dan mengelola <strong>PawartaNews</strong>, sebuah blog yang menyajikan ragam info <em>update</em>. Di sini saya turun tangan langsung untuk melakukan riset ide tulisan, merangkai artikel yang enak dibaca, sekaligus mengoptimasinya (SEO) agar mudah ditemukan oleh pembaca di mesin pencari.
+                </p>
+
+                <!-- Tahap 1: Penulisan Artikel -->
+                <div class="mb-16 reveal delay-100">
+                    <div class="mb-6">
+                        <span class="bg-indigo-500 text-white font-pixel text-sm px-3 py-1 border-2 border-slate-900 inline-block mb-2">PawartaNews</span>
+                        <br>
+                        <h5 class="font-bold text-2xl text-slate-900 bg-indigo-100 inline-block px-2">Penulisan Artikel Multi-Topik</h5>
+                        <p class="text-lg text-slate-700 mt-3 max-w-3xl">
+                            Saya menulis beragam artikel yang sedang tren dan relevan dengan audiens. Topiknya tidak cuma satu arah, mulai dari analisis isu pendidikan, fenomena sosial terkini, sampai bikin kurasi tempat makan hits di sekitar Jogja.
+                        </p>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                        <div class="group relative">
+                            <img src="pawarta2.jpeg" alt="Artikel Pendidikan" class="w-full aspect-[9/16] object-cover object-top border-4 border-slate-900 shadow-[6px_6px_0px_0px_#0f172a] hover:-translate-y-2 transition transform bg-slate-100">
+                            <span class="absolute bottom-4 left-1/2 -translate-x-1/2 bg-yellow-300 border-2 border-slate-900 px-3 py-1 text-sm font-bold opacity-0 group-hover:opacity-100 transition">Pendidikan</span>
+                        </div>
+                        <div class="group relative">
+                            <img src="pawarta1.jpeg" alt="Artikel Isu Sosial" class="w-full aspect-[9/16] object-cover object-top border-4 border-slate-900 shadow-[6px_6px_0px_0px_#0f172a] hover:-translate-y-2 transition transform delay-100 bg-slate-100">
+                            <span class="absolute bottom-4 left-1/2 -translate-x-1/2 bg-pink-300 border-2 border-slate-900 px-3 py-1 text-sm font-bold opacity-0 group-hover:opacity-100 transition">Isu Sosial</span>
+                        </div>
+                        <div class="group relative">
+                            <img src="pawarta3.jpeg" alt="Artikel Kuliner" class="w-full aspect-[9/16] object-cover object-top border-4 border-slate-900 shadow-[6px_6px_0px_0px_#0f172a] hover:-translate-y-2 transition transform delay-200 bg-slate-100">
+                            <span class="absolute bottom-4 left-1/2 -translate-x-1/2 bg-green-300 border-2 border-slate-900 px-3 py-1 text-sm font-bold opacity-0 group-hover:opacity-100 transition">Kuliner</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tahap 2: SEO Console -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center reveal delay-100 bg-slate-50 p-6 md:p-8 border-4 border-slate-900">
+                    <div class="space-y-4">
+                        <span class="bg-green-500 text-white font-pixel text-sm px-3 py-1 border-2 border-slate-900 inline-block mb-2">PawartaNews</span>
+                        <h5 class="font-bold text-2xl text-slate-900 bg-green-200 inline-block px-2">Optimasi SEO & Pelacakan Trafik</h5>
+                        <p class="text-lg text-slate-700 leading-relaxed mt-2">
+                            Semua artikel saya tulis menggunakan teknik <em>SEO On-Page</em> agar 'bersahabat' dengan algoritma Google. Lewat Google Search Console, saya bisa memantau langsung perkembangannya. Hasilnya terbilang memuaskan, trafik organik berhasil tumbuh dengan angka rata-rata CTR 8,6%.
+                        </p>
+                        <div class="flex flex-wrap gap-3 mt-4">
+                            <span class="bg-white border-2 border-slate-900 px-3 py-2 font-bold flex flex-col items-center shadow-[4px_4px_0px_0px_#0f172a]">
+                                <span class="text-xs text-slate-500">Total Klik</span>
+                                <span class="text-blue-600 text-xl">12</span>
+                            </span>
+                            <span class="bg-white border-2 border-slate-900 px-3 py-2 font-bold flex flex-col items-center shadow-[4px_4px_0px_0px_#0f172a]">
+                                <span class="text-xs text-slate-500">Total Tayangan</span>
+                                <span class="text-purple-600 text-xl">140</span>
+                            </span>
+                            <span class="bg-white border-2 border-slate-900 px-3 py-2 font-bold flex flex-col items-center shadow-[4px_4px_0px_0px_#0f172a]">
+                                <span class="text-xs text-slate-500">CTR Rata-rata</span>
+                                <span class="text-green-600 text-xl">8,6%</span>
+                            </span>
+                        </div>
+                    </div>
+                    <div>
+                        <img src="SEO.png" alt="Google Search Console Data" class="w-full h-auto object-contain border-4 border-slate-900 shadow-[6px_6px_0px_0px_#0f172a] hover:scale-105 transition transform bg-white cursor-crosshair">
+                    </div>
+                </div>
+            </div> <!-- End of Featured Project 2 -->
+
+
+            <!-- PROYEK UNGGULAN 3: AFFILIATE TIKTOK -->
+            <div class="pixel-border p-6 md:p-10 bg-white mb-16 reveal relative">
+                <!-- Ornamen Badge Bintang -->
+                <div class="absolute -top-6 -left-6 bg-rose-400 border-4 border-slate-900 p-3 shadow-[4px_4px_0px_0px_#0f172a] z-20">
+                    <div class="pixel-heart"></div>
+                </div>
+                
+                <div class="mb-8 flex flex-col md:flex-row justify-between items-start md:items-center border-b-4 border-slate-900 pb-6 gap-4">
+                    <div>
+                        <span class="bg-rose-300 border-4 border-slate-900 px-3 py-1 text-sm font-bold shadow-[4px_4px_0px_0px_#0f172a] uppercase tracking-wider">Project / Content Creator</span>
+                        <h3 class="font-pixel text-2xl md:text-3xl mt-6 text-rose-600">Affiliate TikTok @azizen28</h3>
+                        <h4 class="text-2xl font-bold mt-2 text-slate-800">Short-form Video Marketer</h4>
+                    </div>
+                    <span class="text-xl font-bold text-slate-500 bg-slate-100 px-4 py-2 border-2 border-dashed border-slate-400">Nov 2025 - Skrg</span>
+                </div>
+
+                <p class="text-xl text-slate-700 mb-12 leading-relaxed">
+                    Saya juga suka ngulik <em>affiliate marketing</em> di TikTok lewat akun <strong>@azizen28</strong> yang saya bangun dari nol. Fokus utama saya adalah membuat video pendek yang organik, lucu, dan tetap <em>relate</em> dengan audiens, sehingga bisa terjadi konversi penjualan secara natural tanpa kelihatan maksa jualan.
+                </p>
+
+                <!-- Tahap 1: Pengelolaan Profil -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 mb-16 items-center reveal delay-100">
+                    <div class="order-2 lg:order-1 space-y-4">
+                        <span class="bg-rose-600 text-white font-pixel text-sm px-3 py-1 border-2 border-slate-900 inline-block mb-2">@azizen28</span>
+                        <h5 class="font-bold text-2xl text-slate-900 bg-rose-100 inline-block px-2">Katalog Profil Konten Afiliasi</h5>
+                        <p class="text-lg text-slate-700 leading-relaxed mt-2">
+                            Akun ini ibarat etalase toko yang saya kemas lewat video-video santai. Saya rajin mengunggah bermacam-macam barang, mulai dari promosi celana kargo premium, buku, sampai parfum harian. Kuncinya cuma satu: konsisten <em>posting</em> agar algoritma TikTok makin mengenali target audiens akun ini.
+                        </p>
+                    </div>
+                    <div class="order-1 lg:order-2 flex justify-center w-full">
+                        <img src="Profiltiktok.jpeg" alt="Profil TikTok Affiliate" class="w-full sm:w-2/3 h-auto object-contain object-top border-4 border-slate-900 shadow-[6px_6px_0px_0px_#0f172a] hover:-translate-y-2 transition transform bg-slate-100">
+                    </div>
+                </div>
+
+                <!-- Tahap 2: Soft Selling -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 mb-16 items-center bg-slate-50 p-6 md:p-8 border-4 border-slate-900 reveal delay-100">
+                    <div class="flex flex-col sm:flex-row gap-4 items-stretch w-full">
+                        <img src="Parfum enak.jpeg" alt="Meme Parfum" class="w-full sm:w-1/2 h-auto object-contain border-4 border-slate-900 shadow-[6px_6px_0px_0px_#0f172a] hover:-translate-y-2 transition transform bg-white">
+                        <img src="Gantungan Kunci.jpeg" alt="Gantungan Kunci Lucu" class="w-full sm:w-1/2 h-auto object-contain border-4 border-slate-900 shadow-[6px_6px_0px_0px_#0f172a] hover:-translate-y-2 transition transform delay-100 bg-white">
+                    </div>
+                    <div class="space-y-4">
+                        <span class="bg-purple-500 text-white font-pixel text-sm px-3 py-1 border-2 border-slate-900 inline-block mb-2">@azizen28</span>
+                        <h5 class="font-bold text-2xl text-slate-900 bg-purple-100 inline-block px-2">Pendekatan Meme & Soft Selling</h5>
+                        <p class="text-lg text-slate-700 leading-relaxed mt-2">
+                            Biar audiens nggak bosen dan gampang men-<em>skip</em> video, saya pantang menggunakan gaya <em>hard selling</em> yang kaku. Saya lebih suka menyisipkan elemen komedi ringan atau <em>meme</em>. Contohnya, membuat format tebak gambar lucu untuk promosi parfum (1.665 views) atau memamerkan gantungan kunci "kucing menangis" (1.778 views organik).
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Tahap 3: Konten FYP (Viral) -->
+                <div class="mb-16 reveal delay-100">
+                    <div class="mb-6">
+                        <span class="bg-yellow-500 text-slate-900 font-pixel text-sm px-3 py-1 border-2 border-slate-900 inline-block mb-2">@azizen28</span>
+                        <br>
+                        <h5 class="font-bold text-2xl text-slate-900 bg-yellow-200 inline-block px-2">Eksplorasi Hook & Ledakan FYP</h5>
+                        <p class="text-lg text-slate-700 mt-3 max-w-3xl">
+                            Senjata utama di video pendek ada di 3 detik pertama (<em>hook</em>). Setelah meriset berbagai formula komedi situasi yang <em>relate</em> dengan keseharian (seperti teks tebakan "bau apa nih"), salah satu video parfum saya sukses besar menarik perhatian algoritma dan mendadak viral di halaman FYP jutaan pengguna!
+                        </p>
+                    </div>
+                    <div class="flex flex-col md:flex-row gap-8 items-center">
+                        <img src="Parfum.jpeg" alt="Video FYP Parfum" class="w-full md:w-1/3 aspect-[9/16] object-cover object-top border-4 border-slate-900 shadow-[6px_6px_0px_0px_#0f172a] hover:-translate-y-2 transition transform cursor-crosshair">
+                        
+                        <div class="w-full md:w-2/3 bg-white border-4 border-slate-900 p-6 md:p-8 shadow-[8px_8px_0px_0px_#0f172a]">
+                            <h6 class="font-pixel text-xl mb-6 text-blue-600">Pencapaian Video Viral:</h6>
+                            <ul class="space-y-4 text-xl text-slate-700 font-bold">
+                                <li class="flex items-center gap-4">
+                                    <span class="w-8 h-8 flex justify-center items-center bg-blue-100 border-2 border-slate-900"><span class="pixel-coin scale-75"></span></span> 
+                                    260.000+ Penayangan (Views) Organik
+                                </li>
+                                <li class="flex items-center gap-4">
+                                    <span class="w-8 h-8 flex justify-center items-center bg-pink-100 border-2 border-slate-900"><span class="pixel-heart scale-75"></span></span> 
+                                    4.900+ Suka (Likes)
+                                </li>
+                                <li class="flex items-center gap-4">
+                                    <span class="w-8 h-8 flex justify-center items-center bg-yellow-100 border-2 border-slate-900"><span class="pixel-star scale-50"></span></span> 
+                                    Interaksi intens: Puluhan Komentar & 380+ Simpanan (Saves)
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+            </div> <!-- End of Featured Project 3 -->
+
+
+            <!-- PEMBATAS VISUAL UNTUK PROYEK LAINNYA -->
+            <div class="flex items-center justify-center gap-4 my-16 reveal">
+                <div class="h-1 flex-grow bg-slate-900"></div>
+                <h3 class="font-pixel text-xl text-slate-500 whitespace-nowrap">PROYEK LAINNYA</h3>
+                <div class="h-1 flex-grow bg-slate-900"></div>
+            </div>
+
+            <!-- PROYEK UNGGULAN 4: ORGANISASI HIMSI -->
+            <div class="pixel-border p-6 md:p-10 bg-white mb-16 reveal relative">
+                <!-- Ornamen Badge Bintang -->
+                <div class="absolute -top-6 -left-6 bg-purple-400 border-4 border-slate-900 p-3 shadow-[4px_4px_0px_0px_#0f172a] z-20">
+                    <div class="pixel-star"></div>
+                </div>
+                
+                <div class="mb-8 flex flex-col md:flex-row justify-between items-start md:items-center border-b-4 border-slate-900 pb-6 gap-4">
+                    <div>
+                        <span class="bg-purple-300 border-4 border-slate-900 px-3 py-1 text-sm font-bold shadow-[4px_4px_0px_0px_#0f172a] uppercase tracking-wider">Organisasi Mahasiswa</span>
+                        <h3 class="font-pixel text-2xl md:text-3xl mt-6 text-purple-700">HIMSI UAA (Divisi Minat Bakat)</h3>
+                        <h4 class="text-2xl font-bold mt-2 text-slate-800">Visual Design & Copywriter</h4>
+                    </div>
+                    <span class="text-xl font-bold text-slate-500 bg-slate-100 px-4 py-2 border-2 border-dashed border-slate-400">Mar 2024 - Jan 2026</span>
+                </div>
+
+                <p class="text-xl text-slate-700 mb-12 leading-relaxed">
+                    Semasa aktif di Divisi Minat Bakat HIMSI UAA, saya banyak memegang kendali di ranah publikasi acara kemahasiswaan. Tugas utama saya adalah mendesain poster kegiatan sekaligus merangkai kata-kata (<em>copywriting</em>) untuk pesan <em>broadcast</em> agar rekan-rekan mahasiswa antusias ikut berpartisipasi.
+                </p>
+
+                <!-- Tahap 1: Poster Visual -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 mb-16 items-center reveal delay-100">
+                    <div class="order-2 lg:order-1 space-y-4">
+                        <span class="bg-teal-500 text-white font-pixel text-sm px-3 py-1 border-2 border-slate-900 inline-block mb-2">HIMSI UAA</span>
+                        <h5 class="font-bold text-2xl text-slate-900 bg-teal-100 inline-block px-2">Desain Poster Kegiatan</h5>
+                        <p class="text-lg text-slate-700 leading-relaxed mt-2">
+                            Saya mendesain poster dengan gaya ilustrasi vektor yang <em>sporty</em> dan ceria. Warnanya sengaja dibuat kontras (<em>eye-catching</em>) agar informasi krusial seperti nama acara, hari H, dan lokasi bisa langsung ditangkap dan diingat dengan jelas oleh audiens.
+                        </p>
+                    </div>
+                    <div class="order-1 lg:order-2 flex flex-col sm:flex-row gap-4 items-stretch w-full">
+                        <img src="Poster badminton.png" alt="Poster Badminton" class="w-full sm:w-1/2 h-auto object-contain border-4 border-slate-900 shadow-[6px_6px_0px_0px_#0f172a] hover:-translate-y-2 transition transform bg-white cursor-crosshair">
+                        <img src="Poster sepak bola.png" alt="Poster Futsal" class="w-full sm:w-1/2 h-auto object-contain border-4 border-slate-900 shadow-[6px_6px_0px_0px_#0f172a] hover:-translate-y-2 transition transform delay-100 bg-white cursor-crosshair">
+                    </div>
+                </div>
+
+                <!-- Tahap 2: Copywriting & Broadcast -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 mb-8 items-center bg-slate-50 p-6 md:p-8 border-4 border-slate-900 reveal delay-100">
+                    <div class="flex flex-col sm:flex-row gap-4 items-stretch w-full">
+                        <img src="Copy Poster Badminton.png" alt="Copywriting Badminton" class="w-full sm:w-1/2 h-auto object-contain border-4 border-slate-900 shadow-[6px_6px_0px_0px_#0f172a] hover:-translate-y-2 transition transform bg-white cursor-crosshair">
+                        <img src="Copy Poster Futsal.png" alt="Copywriting Futsal" class="w-full sm:w-1/2 h-auto object-contain border-4 border-slate-900 shadow-[6px_6px_0px_0px_#0f172a] hover:-translate-y-2 transition transform delay-100 bg-white cursor-crosshair">
+                    </div>
+                    <div class="space-y-4">
+                        <span class="bg-cyan-500 text-white font-pixel text-sm px-3 py-1 border-2 border-slate-900 inline-block mb-2">HIMSI UAA</span>
+                        <h5 class="font-bold text-2xl text-slate-900 bg-cyan-100 inline-block px-2">Copywriting Teks Broadcast</h5>
+                        <p class="text-lg text-slate-700 leading-relaxed mt-2">
+                            Desain visual yang bagus akan kurang lengkap tanpa ajakan yang persuasif. Oleh karena itu, saya menyusun naskah <em>broadcast</em> WhatsApp yang asik dibaca, diselingi emoji yang ceria, namun tetap memuat detail teknis yang jelas. Tentu saja, naskah ini selalu ditutup dengan <em>Call to Action</em> pendaftaran yang mengarahkan pembaca langsung bertindak.
+                        </p>
+                    </div>
+                </div>
+            </div> <!-- End of Featured Project 4 -->
+
+        </div>
+    </section>
+
+    <!-- Kontak (Dark Mode Contrast) -->
+    <section id="contact" class="bg-slate-900 py-24 relative z-10 border-b-4 border-slate-900">
+        <div class="container mx-auto px-6 reveal">
+            <div class="pixel-border p-12 bg-slate-800 text-white text-center relative overflow-hidden border-white mx-auto max-w-5xl" style="box-shadow: 12px 12px 0px 0px #3b82f6;">
+                <div class="absolute top-10 left-10 opacity-40 scale-150"><div class="pixel-star"></div></div>
+                <div class="absolute bottom-10 right-10 opacity-40 scale-150"><div class="pixel-star"></div></div>
+                <div class="absolute top-1/2 left-4 opacity-50 scale-125"><div class="pixel-potion"></div></div>
+                
+                <h2 class="font-pixel text-2xl md:text-4xl mb-6 text-yellow-400 flex justify-center items-center gap-6">
+                    <div class="pixel-heart"></div>
+                    KONTAK SAYA
+                    <div class="pixel-heart"></div>
+                </h2>
+                <p class="text-2xl md:text-3xl mb-12 text-slate-300">Mari bekerja sama untuk proyek selanjutnya!</p>
+                
+                <div class="flex flex-col md:flex-row flex-wrap justify-center items-center gap-6 font-bold text-xl relative z-10">
+                    <a href="mailto:muhaziz661@gmail.com" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 hover:text-slate-900 hover:bg-yellow-400 transition transform bg-slate-700 px-6 py-4 border-4 border-slate-900 shadow-[6px_6px_0px_0px_#000]">
+    <!-- Ikon Email -->
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+    </svg>
+    muhaziz661@gmail.com
+</a>
+
+<a href="https://www.linkedin.com/in/muhammad-aziz-maulaana" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 hover:text-slate-900 hover:bg-blue-400 transition transform bg-slate-700 px-6 py-4 border-4 border-slate-900 shadow-[6px_6px_0px_0px_#000]">
+    <!-- Ikon LinkedIn -->
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+    </svg>
+    Muhammad Aziz Maulaana
+</a>
+
+<a href="https://instagram.com/muhaziz_maulana" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 hover:text-slate-900 hover:bg-pink-400 transition transform bg-slate-700 px-6 py-4 border-4 border-slate-900 shadow-[6px_6px_0px_0px_#000]">
+    <!-- Ikon Instagram -->
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4s1.791-4 4-4 4 1.79 4 4-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+    </svg>
+    @muhaziz_maulana
+</a>
+
+<a href="https://www.tiktok.com/@azizen28" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 hover:text-slate-900 hover:bg-white transition transform bg-slate-700 px-6 py-4 border-4 border-slate-900 shadow-[6px_6px_0px_0px_#000]">
+    <!-- Ikon TikTok -->
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/>
+    </svg>
+    @azizen28
+</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="text-center py-8 border-t-4 border-slate-900 bg-white font-bold text-xl z-10 relative">
+        <p class="flex items-center justify-center gap-3 text-slate-800">
+            © 2026 By Muhammad Aziz Maulaana. <span class="pixel-coin"></span>
+        </p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // ----------------------------------------------------
+        // Animasi Partikel Mouse Trail
+        // ----------------------------------------------------
+        const canvas = document.getElementById('pixel-canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const particlesArray = [];
+        const colors = ['#3b82f6', '#f59e0b', '#ef4444', '#10b981', '#ec4899'];
+
+        window.addEventListener('resize', function() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+        const mouse = { x: null, y: null }
+
+        window.addEventListener('mousemove', function(event) {
+            mouse.x = event.x;
+            mouse.y = event.y;
+            for (let i = 0; i < 2; i++) { 
+                particlesArray.push(new Particle());
+            }
+        });
+
+        class Particle {
+            constructor() {
+                this.x = mouse.x;
+                this.y = mouse.y;
+                this.size = Math.random() * 12 + 8;
+                this.speedX = Math.random() * 3 - 1.5; 
+                this.speedY = Math.random() * 3 - 1.5;
+                this.color = colors[Math.floor(Math.random() * colors.length)];
+                this.life = 100;
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                this.life -= 2;
+                if (this.size > 0.2) this.size -= 0.1;
+            }
+            draw() {
+                ctx.fillStyle = this.color;
+                ctx.fillRect(this.x, this.y, this.size, this.size);
+                
+                ctx.strokeStyle = '#0f172a';
+                ctx.lineWidth = 2;
+                ctx.strokeRect(this.x, this.y, this.size, this.size);
+            }
+        }
+
+        function handleParticles() {
+            for (let i = 0; i < particlesArray.length; i++) {
+                particlesArray[i].update();
+                particlesArray[i].draw();
+                
+                if (particlesArray[i].life <= 0) {
+                    particlesArray.splice(i, 1);
+                    i--;
+                }
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            handleParticles();
+            requestAnimationFrame(animate);
+        }
+        animate();
+
+        // ----------------------------------------------------
+        // Animasi Scroll Reveal Menggunakan Intersection Observer
+        // ----------------------------------------------------
+        document.addEventListener("DOMContentLoaded", function() {
+            const reveals = document.querySelectorAll(".reveal");
+            
+            const revealOptions = {
+                threshold: 0.15, // Memicu animasi ketika 15% elemen terlihat
+                rootMargin: "0px 0px -50px 0px"
+            };
+
+            const revealOnScroll = new IntersectionObserver(function(entries, observer) {
+                entries.forEach(entry => {
+                    if (!entry.isIntersecting) {
+                        return;
+                    } else {
+                        entry.target.classList.add("active");
+                    }
+                });
+            }, revealOptions);
+
+            reveals.forEach(reveal => {
+                revealOnScroll.observe(reveal);
+            });
+        });
+    </script>
+</body>
+</html>
